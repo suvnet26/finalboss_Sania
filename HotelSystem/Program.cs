@@ -1,4 +1,5 @@
-﻿using System.Data;
+﻿using HotelSystem.Repositories;
+using System.Data;
 using MySql.Data.MySqlClient;
 
 //Läser in uppgifterna från .env filen
@@ -19,5 +20,17 @@ Console.WriteLine("Anslutninggen till databasen fungerar!");
 
 //Stänger anslutningen efter testet
 db.Close();
+
+//Skapar repository för att kunna hämta rummen
+var roomRepository = new RoomRepository(connectionString);
+
+//Hämtar alla rum från databasen
+var rooms = roomRepository.GetAll();
+
+//Går igenom listan och skriver ut rummen
+foreach (var room in rooms)
+{
+    Console.WriteLine($"Rum: {room.RoomNumber}, Pris: {room.Price} Kr");
+}
 
 

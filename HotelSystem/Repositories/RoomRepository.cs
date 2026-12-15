@@ -1,0 +1,26 @@
+using Dapper;
+using MySql.Data.MySqlClient;
+using HotelSystem.Entities;
+
+namespace HotelSystem.Repositories;
+
+//Hanterar sql frågor som har med hotellrummet att göra
+public class RoomRepository
+{
+    private readonly string _connectionString;
+
+    //Tar emot anslutningsuppgifter till databasen
+    public RoomRepository(string connectionString)
+    {
+        _connectionString = connectionString;
+    }
+
+    //Hämtar alla rum från databasen och returnerar dem i en lista 
+    public List<Room> GetAll()
+    {
+        using var db = new MySqlConnection(_connectionString);
+        return db.Query<Room>(
+            "SELECT Id, RoomNumber, Price, IsAvailable, RoomTypeId FROM Room").ToList();
+        
+    }
+}
