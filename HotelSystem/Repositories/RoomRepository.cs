@@ -43,4 +43,19 @@ public class RoomRepository
             "SELECT Id, RoomNumber, Price, IsAvailable, RoomTypeId FROM Room WHERE Id = @Id",
             new { Id = roomId });
     }
+
+    //Ändrar uppgifterna för ett rum i databasen
+    public int Update(Room room)
+    {
+        using var db = new MySqlConnection(_connectionString);
+
+        return db.Execute(
+            @"UPDATE Room
+            SET RoomNumber = @RoomNumber,
+            Price = @Price,
+            IsAvailable = @IsAvailable,
+            RoomTypeId = @RoomTypeId
+            WHERE Id = @Id",
+        room);
+    }
 }
