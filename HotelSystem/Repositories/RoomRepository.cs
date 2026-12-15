@@ -23,4 +23,15 @@ public class RoomRepository
             "SELECT Id, RoomNumber, Price, IsAvailable, RoomTypeId FROM Room").ToList();
         
     }
+
+    //Lägger till ett nytt rum i databasen
+    public int Add(Room room)
+    {
+        using var db = new MySqlConnection(_connectionString);
+
+        return db.Execute(
+            @"INSERT INTO Room (RoomNumber, Price, IsAvailable, RoomTypeId)
+            VALUES (@RoomNumber, @Price, @IsAvailable, @RoomTypeId)",
+        room);
+    }
 }
