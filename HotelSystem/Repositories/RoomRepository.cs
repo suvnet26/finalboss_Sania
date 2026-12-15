@@ -34,4 +34,13 @@ public class RoomRepository
             VALUES (@RoomNumber, @Price, @IsAvailable, @RoomTypeId)",
         room);
     }
+
+    //Hämtar ett specifikt rum med hjälp av rummets Id
+    public Room? GetById(int roomId)
+    {
+        using var db = new MySqlConnection(_connectionString);
+        return db.QuerySingleOrDefault<Room>(
+            "SELECT Id, RoomNumber, Price, IsAvailable, RoomTypeId FROM Room WHERE Id = @Id",
+            new { Id = roomId });
+    }
 }
