@@ -54,6 +54,10 @@ public class MainMenu
                 new AddRoom(_roomRepository).Run();
                 break;
 
+                case "3":
+                new UpdateRoom(_roomRepository).Run();
+                break;
+
                 case "0":
                 Console.WriteLine("Programmet avslutas.");
                 return;
