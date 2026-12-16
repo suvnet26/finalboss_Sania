@@ -3,6 +3,7 @@ using System.Data;
 using MySql.Data.MySqlClient;
 
 
+
 //Läser in uppgifterna från .env filen
 DotNetEnv.Env.Load();
 
@@ -33,5 +34,6 @@ foreach (var room in rooms)
 {
     Console.WriteLine($"Rum: {room.RoomNumber}, Pris: {room.Price} Kr");
 }
+
 
 
