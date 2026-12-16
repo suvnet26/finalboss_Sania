@@ -90,6 +90,13 @@ public class MainMenu
                 new AddCustomer(_customerRepository).Run();
                 break;
 
+                case "11":
+                new AddReview(
+                    _reviewRepository,
+                    _customerRepository
+                ).Run();
+                break;
+
                 case "0":
                 Console.WriteLine("Programmet avslutas.");
                 return;
