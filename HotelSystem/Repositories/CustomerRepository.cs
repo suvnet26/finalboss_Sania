@@ -24,4 +24,15 @@ public class CustomerRepository
             "SELECT Id, Name, Email, PhoneNumber FROM Customer").ToList();
         
     }
+
+    //Hämtar en specifik kund med hjälp av kundens id
+    public Customer? GetById(int customerId)
+    {
+        using var db = new MySqlConnection(_connectionString);
+
+        return db.QuerySingleOrDefault<Customer>(
+            "SELECT Id, Name, Email, PhoneNumber FROM Customer WHERE Id = @Id",
+            new { Id = customerId });
+        
+    }
 }
