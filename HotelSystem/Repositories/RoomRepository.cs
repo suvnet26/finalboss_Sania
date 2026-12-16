@@ -117,4 +117,14 @@ public class RoomRepository : IRoomRepository
                  ORDER BY Room.RoomNumber").ToList();
         
     }
+
+    //Hämtar alla rumstyper från databasen
+    public List<RoomType> GetRoomTypes()
+    {
+        using var db = new MySqlConnection(_connectionString);
+
+        return db.Query<RoomType>(
+            "SELECT Id, Name FROM RoomType"
+        ).ToList();
+    }
 }

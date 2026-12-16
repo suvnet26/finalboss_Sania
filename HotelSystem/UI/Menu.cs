@@ -49,7 +49,11 @@ public class MainMenu
                 case "1":
                 new ListRooms(_roomRepository).Run();
                 break;
-                
+
+                case "2":
+                new AddRoom(_roomRepository).Run();
+                break;
+
                 case "0":
                 Console.WriteLine("Programmet avslutas.");
                 return;

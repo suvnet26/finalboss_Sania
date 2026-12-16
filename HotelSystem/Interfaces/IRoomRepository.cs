@@ -13,4 +13,5 @@ public interface IRoomRepository
     List<Room> GetAvailableRooms(DateTime arrivalDate, DateTime departureDate);
 
     List<RoomDetails> GetRoomDetails();
+    List<RoomType> GetRoomTypes();
 }
