@@ -1,6 +1,7 @@
 ﻿using HotelSystem.Repositories;
 using System.Data;
 using MySql.Data.MySqlClient;
+using HotelSystem.UI;
 
 
 
@@ -24,17 +25,21 @@ Console.WriteLine("Anslutninggen till databasen fungerar!");
 //Stänger anslutningen efter testet
 db.Close();
 
-//Skapar repository för att kunna hämta rummen
+//Skapar repositories som personalens meny behöver
 var roomRepository = new RoomRepository(connectionString);
+var bookingRepository = new BookingRepository(connectionString);
+var customerRepository = new CustomerRepository(connectionString);
+var reviewRepository = new ReviewRepository(connectionString);
 
-//Hämtar alla rum från databasen
-var rooms = roomRepository.GetAll();
+//Skapar huvudmenyn och skickar med våra repositories
+var menu = new MainMenu(
+    roomRepository,
+    bookingRepository,
+    customerRepository,
+    reviewRepository);
 
-//Går igenom listan och skriver ut rummen
-foreach (var room in rooms)
-{
-    Console.WriteLine($"Rum: {room.RoomNumber}, Pris: {room.Price} Kr");
-}
+//Startar huvudmenyn
+menu.Run();
 
 
 

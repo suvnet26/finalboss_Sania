@@ -1,0 +1,63 @@
+using HotelSystem.Interfaces;
+
+namespace HotelSystem.UI;
+
+//Hanterar huvudmenyn för hotellpersonalen
+public class MainMenu
+{
+    private readonly IRoomRepository _roomRepository;
+    private readonly IBookingRepository _bookingRepository;
+    private readonly ICustomerRepository _customerRepository;
+    private readonly IReviewRepository _reviewRepository;
+
+    //Tar emot repositories för att kunna använda hotellets funktioner
+    public MainMenu(
+        IRoomRepository roomRepository,
+        IBookingRepository bookingRepository,
+        ICustomerRepository customerRepository,
+        IReviewRepository reviewRepository)
+    {
+        _roomRepository = roomRepository;
+        _bookingRepository = bookingRepository;
+        _customerRepository = customerRepository;
+        _reviewRepository = reviewRepository;
+    }
+
+    //Visar menun tills personalen väljer att avsluta själva
+    public void Run()
+    {
+        while (true)
+        {
+            Console.WriteLine("\nVälkommen till Hotellsystemet!");
+            Console.WriteLine("Välj ditt menyval nedan:");
+            Console.WriteLine("1: Visa alla rum");
+            Console.WriteLine("2: Lägg till rum");
+            Console.WriteLine("3: Ändra rum");
+            Console.WriteLine("4: Ta bort rum");
+            Console.WriteLine("5: Visa lediga rum");
+            Console.WriteLine("6: Visa alla bokningar");
+            Console.WriteLine("7: Skapa bokning");
+            Console.WriteLine("8: Checka in gäst");
+            Console.WriteLine("9: Checka ut gäst");
+            Console.WriteLine("10: Registrera kund");
+            Console.WriteLine("11: Lägg till recension");
+            Console.WriteLine("12: Visa recensioner");
+            Console.WriteLine("0: Avsluta");
+
+            switch (Console.ReadLine())
+            {
+                case "0":
+                Console.WriteLine("Programmet avslutas.");
+                return;
+
+                case null:
+                return;
+
+                default:
+                Console.WriteLine("Ogiltigt val eller funktionen är inte färdig.");
+                break;
+            }
+
+        }
+    }
+}
