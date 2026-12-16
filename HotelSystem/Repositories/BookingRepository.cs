@@ -125,4 +125,20 @@ public class BookingRepository
         
     }
 
+    //checkar ut gästen och sparar aktuellt datum o tid
+    public int CheckOut(int bookingId, int roomId)
+    {
+        using var db = new MySqlConnection(_connectionString);
+
+        return db.Execute(
+            @"UPDATE BookingRoom
+            SET CheckoutDate = NOW()
+            WHERE BookingId = @BookingId
+            AND RoomId = @RoomId
+            AND CheckinDate IS NOT NULL
+            AND CheckoutDate IS NULL",
+            new { BookingId = bookingId, RoomId = roomId });
+        
+    }
+
 }
