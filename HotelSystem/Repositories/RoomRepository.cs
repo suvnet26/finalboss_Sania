@@ -58,4 +58,16 @@ public class RoomRepository
             WHERE Id = @Id",
         room);
     }
+
+    //Tar bort ett rum om det inte finns några bokningar 
+    public int DeleteById(int roomId)
+    {
+        using var db = new MySqlConnection(_connectionString);
+
+        return db.Execute(
+            @"DELETE FROM Room
+            WHERE Id = @Id
+            AND Id NOT IN (SELECT RoomId FROM BookingRoom)",
+            new { Id = roomId });
+    }
 }
