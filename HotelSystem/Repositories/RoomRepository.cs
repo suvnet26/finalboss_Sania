@@ -70,4 +70,24 @@ public class RoomRepository
             AND Id NOT IN (SELECT RoomId FROM BookingRoom)",
             new { Id = roomId });
     }
+
+    //Hämta rum som är lediga mellan de valda datumen
+    public List<Room> GetAvailableRooms(DateTime arrivalDate, DateTime departureDate)
+    {
+        using var db = new MySqlConnection(_connectionString);
+
+        return db.Query<Room>(
+            @"SELECT Id, RoomNumber, Price, IsAvailable, RoomTypeId
+            FROM Room
+            WHERE IsAvailable = TRUE
+            AND Id NOT IN (
+            SELECT BookingRoom.RoomId
+            FROM BookingRoom
+            JOIN Booking ON BookingRoom.BookingId = Booking.Id
+            WHERE Booking.ArrivalDate < @DepartureDate
+            AND Booking.DepartureDate > @ArrivalDate
+            )",
+            new { ArrivalDate = arrivalDate, DepartureDate = departureDate }).ToList();
+        
+    }
 }
