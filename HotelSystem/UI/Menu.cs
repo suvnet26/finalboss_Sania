@@ -70,6 +70,14 @@ public class MainMenu
                 new ListBookings(_bookingRepository).Run();
                 break;
 
+                case "7":
+                new CreateBooking(
+                    _bookingRepository,
+                    _roomRepository,
+                    _customerRepository
+                ).Run();
+                break;
+
                 case "0":
                 Console.WriteLine("Programmet avslutas.");
                 return;
