@@ -35,4 +35,16 @@ public class CustomerRepository
             new { Id = customerId });
         
     }
+
+    //Lägger till en ny kund i databasen
+    public int Add(Customer customer)
+    {
+        using var db = new MySqlConnection(_connectionString);
+
+        return db.Execute(
+            @"INSERT INTO Customer (Name, Email, PhoneNumber)
+            VALUES (@Name, @Email, @PhoneNumber)",
+            customer);
+        
+    }
 }
