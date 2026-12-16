@@ -11,4 +11,6 @@ public interface IRoomRepository
     int Update(Room room);
     int DeleteById(int roomId);
     List<Room> GetAvailableRooms(DateTime arrivalDate, DateTime departureDate);
+
+    List<RoomDetails> GetRoomDetails();
 }

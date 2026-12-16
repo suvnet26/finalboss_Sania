@@ -46,6 +46,10 @@ public class MainMenu
 
             switch (Console.ReadLine())
             {
+                case "1":
+                new ListRooms(_roomRepository).Run();
+                break;
+                
                 case "0":
                 Console.WriteLine("Programmet avslutas.");
                 return;

@@ -91,4 +91,30 @@ public class RoomRepository : IRoomRepository
             new { ArrivalDate = arrivalDate, DepartureDate = departureDate }).ToList();
         
     }
+
+    //Hämtar alla rum med rumstyp, pris och status
+    public List<RoomDetails> GetRoomDetails()
+    {
+        using var db = new MySqlConnection(_connectionString);
+
+        return db.Query<RoomDetails>(
+             @"SELECT Room.Id,
+                 Room.RoomNumber,
+                 RoomType.Name AS RoomTypeName,
+                 Room.Price,
+                 CASE
+                 WHEN Room.Id IN (
+                 SELECT RoomId
+                 FROM BookingRoom
+                 WHERE CheckinDate IS NOT NULL
+                 AND CheckoutDate IS NULL
+               ) THEN 'Upptaget'
+                 WHEN Room.IsAvailable = FALSE THEN 'Ej tillgängligt'
+                 ELSE 'Ledigt'
+                 END AS Status
+                 FROM Room
+                 JOIN RoomType ON Room.RoomTypeId = RoomType.Id
+                 ORDER BY Room.RoomNumber").ToList();
+        
+    }
 }
