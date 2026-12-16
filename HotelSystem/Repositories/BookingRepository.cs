@@ -25,4 +25,24 @@ public class BookingRepository
             "SELECT Id, ArrivalDate, DepartureDate, CustomerId FROM Booking").ToList();
         
     }
+
+    //Hämtar bokningar med kundens namn o rumsnummer
+    public List<BookingDetails> GetBookingDetails()
+    {
+        using var db = new MySqlConnection(_connectionString);
+
+        return db.Query<BookingDetails>(
+            @"SELECT Booking.Id AS BookingId,
+            Customer.Name AS CustomerName,
+            Room.RoomNumber,
+            Booking.ArrivalDate,
+            Booking.DepartureDate,
+            BookingRoom.CheckinDate,
+            BookingRoom.CheckoutDate
+            FROM Booking
+            JOIN Customer ON Booking.CustomerId = Customer.Id
+            JOIN BookingRoom ON Booking.Id = BookingRoom.BookingId
+            JOIN Room ON BookingRoom.RoomId = Room.Id
+            ORDER BY Booking.ArrivalDate").ToList();
+    }
 }
