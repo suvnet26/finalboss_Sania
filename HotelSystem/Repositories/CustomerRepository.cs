@@ -1,11 +1,12 @@
 using Dapper;
 using HotelSystem.Entities;
 using MySql.Data.MySqlClient;
+using HotelSystem.Interfaces;
 
 namespace HotelSystem.Repositories;
 
 //Hanterar sql frågor som har med kunden att göra
-public class CustomerRepository
+public class CustomerRepository : ICustomerRepository
 {
     private readonly string _connectionString;
 
