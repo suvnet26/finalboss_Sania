@@ -86,6 +86,10 @@ public class MainMenu
                 new CheckOut(_bookingRepository, _roomRepository).Run();
                 break;
 
+                case "10":
+                new AddCustomer(_customerRepository).Run();
+                break;
+
                 case "0":
                 Console.WriteLine("Programmet avslutas.");
                 return;
