@@ -97,6 +97,10 @@ public class MainMenu
                 ).Run();
                 break;
 
+                case "12":
+                new ListReviews(_reviewRepository).Run();
+                break;
+
                 case "0":
                 Console.WriteLine("Programmet avslutas.");
                 return;
