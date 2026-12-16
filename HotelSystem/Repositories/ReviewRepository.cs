@@ -25,4 +25,14 @@ public class ReviewRepository
             VALUES (@Comment, CURDATE(), @CustomerId)",
         review);
     }
+
+    //Hämtar alla recensioner från databasen
+    public List<Review> GetAll()
+    {
+        using var db = new MySqlConnection(_connectionString);
+
+        return db.Query<Review>(
+            "SELECT Id, Comment, ReviewDate, CustomerId FROM Review").ToList();
+        
+    }
 }
