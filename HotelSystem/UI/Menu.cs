@@ -78,6 +78,10 @@ public class MainMenu
                 ).Run();
                 break;
 
+                case "8":
+                new CheckIn(_bookingRepository, _roomRepository).Run();
+                break;
+
                 case "0":
                 Console.WriteLine("Programmet avslutas.");
                 return;
