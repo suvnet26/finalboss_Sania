@@ -66,6 +66,10 @@ public class MainMenu
                 new ListAvailableRooms(_roomRepository).Run();
                 break;
 
+                case "6":
+                new ListBookings(_bookingRepository).Run();
+                break;
+
                 case "0":
                 Console.WriteLine("Programmet avslutas.");
                 return;
